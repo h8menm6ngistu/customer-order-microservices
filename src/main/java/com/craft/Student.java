@@ -1,19 +1,32 @@
 package com.craft;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import java.util.List;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-@Entity
+@NoArgsConstructor
+@AllArgsConstructor
 public class Student {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
     private String name;
-    private String tech;
+    private int age;
+    private Address address;
+    private List<Subject> subjects;
+
+    public void getHello() {
+        System.out.println("Hello Springers");
+    }
+
+    public void getDetails() {
+        System.out.println("Student: " + this);
+        if (subjects != null && !subjects.isEmpty()) {
+            int index = 1;
+            for (Subject subject : subjects) {
+                System.out.println("Subject " + index + ": " + subject.getSubjectName());
+                index++;
+            }
+        }
+    }
 }
